@@ -13,7 +13,7 @@ export const useRacesStore = defineStore('races', () => {
   // derived: recalculates automatically when races OR filters change
   const nextRace = computed(() => selectNextRace(races.value, activeTypes.value))
 
-  // "receive updated JSON at any time" → call this with new data
+  /** Replaces the races with fresh data. Used on first load and for live updates. */
   function setRaces(response: NextRacesResponse) {
     races.value = response.data.races
   }

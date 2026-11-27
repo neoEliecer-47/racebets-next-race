@@ -1,9 +1,16 @@
 @import "tailwindcss";
 
 @theme {
+  --color-page: #e9e9e9;          /* RaceBets-like page grey */
   --color-panel: #3a3a3a;
   --color-panel-dark: #2b2b2b;
   --color-odds-from: #ffd75e;
   --color-odds-to: #f6b21b;
   --color-odds-border: #e0a10f;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-page;
+  }
 }

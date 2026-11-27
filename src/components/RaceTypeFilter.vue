@@ -11,14 +11,26 @@ const options: { type: RaceType; label: string }[] = [
   { type: 'T', label: 'Trot' },
   { type: 'D', label: 'Dogs' },
 ]
+// Dogs off by default (per spec) — see activeTypes in the store
 </script>
 
 <template>
-  <fieldset class="flex flex-col gap-2 rounded border border-gray-300 p-3">
+  <fieldset class="flex flex-col gap-2 rounded border border-gray-300 bg-white p-3">
     <legend class="px-1 font-bold">Race types</legend>
-    <label v-for="option in options" :key="option.type" class="flex cursor-pointer items-center gap-2">
+    <label
+      v-for="option in options"
+      :key="option.type"
+      class="flex cursor-pointer items-center gap-2"
+    >
       <input v-model="activeTypes" type="checkbox" :value="option.type" />
-      <img :src="`/images/race-types/race-type-${option.type}.svg`" :alt="option.label" class="size-6" />
+      <!-- Decorative: the label text already names the type -->
+      <img
+        :src="`/images/race-types/race-type-${option.type}.svg`"
+        alt=""
+        width="24"
+        height="24"
+        class="size-6"
+      />
       <span>{{ option.label }}</span>
     </label>
   </fieldset>

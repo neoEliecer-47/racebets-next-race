@@ -8,6 +8,10 @@ export function formatCountdown(secondsLeft: number): string {
   return `${Math.floor(minutes / 60)}h ${minutes % 60}min`
 }
 
+/**
+ * Reactive countdown label ("6min", "1h 30min", "Started") for a Unix post time in seconds.
+ * Takes a getter so it follows the currently selected race.
+ */
 export function useCountdown(getPostTime: () => number | undefined) {
   const now = ref(Date.now())
   let timer: ReturnType<typeof setInterval> | undefined
