@@ -40,13 +40,13 @@ function hideImage(event: Event) {
 <template>
   <section
     aria-label="Next race"
-    class="w-[230px] border-3 border-[#2f2f2f] bg-white font-sans text-xs text-[#333]"
+    class="flex min-h-47.5 w-57.5 flex-col border-3 border-[#2f2f2f] bg-white font-sans text-xs text-[#333]"
   >
-    <p class="sr-only" aria-live="polite">{{ announcement }}</p>
+    <p class="sr-only flex items-center justify-center" aria-live="polite">{{ announcement }}</p>
 
-    <p v-if="loading" class="px-2.5 py-4 text-center">Loading…</p>
-    <p v-else-if="error" class="px-2.5 py-4 text-center">{{ error }}</p>
-    <p v-else-if="!nextRace" class="px-2.5 py-4 text-center">
+    <p v-if="loading" class="m-auto px-2.5 text-center">Loading…</p>
+    <p v-else-if="error" class="m-auto px-2.5 text-center">{{ error }}</p>
+    <p v-else-if="!nextRace" class="m-auto px-2.5 text-center">
       No races match the selected filters.
     </p>
 
@@ -57,7 +57,7 @@ function hideImage(event: Event) {
           :alt="countryName(nextRace.event.country)"
           width="16"
           height="11"
-          class="h-[11px] w-4"
+          class="h-2.75 w-4"
           @error="hideImage"
         />
         <h3 class="flex-1 text-xs font-bold">{{ nextRace.event.title }}</h3>
