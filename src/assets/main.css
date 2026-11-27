@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-panel: #3a3a3a;
+  --color-panel-dark: #2b2b2b;
+  --color-odds-from: #ffd75e;
+  --color-odds-to: #f6b21b;
+  --color-odds-border: #e0a10f;
+}
