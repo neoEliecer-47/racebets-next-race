@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/neoEliecer-47/racebets-next-race/actions/workflows/ci.yml/badge.svg)
 
-**Live demo:** https://YOUR-SITE.netlify.app
+**Live demo:** https://racebets-next-race.netlify.app/
 
 A Vue 3 + TypeScript implementation of the RaceBets **Next Race** widget and a separate **Race Type Filter**.
 
