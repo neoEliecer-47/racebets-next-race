@@ -1,6 +1,6 @@
 # RaceBets – Next Race Widget
 
-![CI](https://github.com/neoEliecer-47/racebets-next-race/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/neoEliecer-47/racebets-next-race/actions/workflows/ci.yml/badge.svg)](https://github.com/neoEliecer-47/racebets-next-race/actions/workflows/ci.yml)
 
 **Live demo:** https://racebets-next-race.netlify.app/
 
@@ -38,6 +38,8 @@ npm run lint
 - **Data** is loaded from `/next_races.json` when the widget initialises.
 - **Loading, error and empty states** (e.g. only Dogs selected).
 - **Accessibility**: semantic markup, screen-reader announcements when the race changes (the ticking countdown is deliberately left out), descriptive labels on bet buttons, visible keyboard focus, full country names as flag alt text.
+- **No layout shift**: the widget reserves its height, so loading and empty states don't move the page; images have explicit dimensions.
+- **Unknown countries**: if updated data brings a country without a flag image, the flag is hidden instead of showing a broken image.
 
 ## Updating the data at any time
 
@@ -51,6 +53,12 @@ Try it in the browser console. The widget switches instantly, with a live 10-min
 
 ```js
 updateNextRaces({ status: 'success', data: { races: [{ id_race: 1, event: { title: 'Test Park', country: 'GB' }, race_type: 'G', post_time: Date.now() / 1000 + 600, num_runners: 5, distance: 1200, purse: { amount: 99999, currency: 'EUR' }, runners: [{ id_runner: 1, name: 'Test Runner', odds: 1.5, silk: '' }] }] } })
+```
+
+To go back to the provided data:
+
+```js
+fetch('/next_races.json').then((r) => r.json()).then(updateNextRaces)
 ```
 
 Both the initial load and this hook go through the same store action (`setRaces`), so in production the data could come from polling or a WebSocket without changing the widget.
@@ -79,6 +87,7 @@ If you have five minutes, read these in order:
 
 ```
 src/
+  main.ts                     App setup and window.updateNextRaces hook
   types/race.ts               Types matching the JSON
   utils/selectNextRace.ts     Selection logic and currency conversion
   stores/races.ts             Pinia store: races, active filters, selected race
@@ -88,9 +97,12 @@ src/
     NextRaceBox.vue           The widget
     RunnerRow.vue             One runner row
   constants.ts                Labels, runner cap, bet URL
+  **/__tests__/               Unit and component tests
 public/
   next_races.json             Provided data
   images/                     Flags, race type icons and silks from racebets.com
+docs/                         README screenshot
+.github/workflows/ci.yml      Lint, tests and build on every push
 ```
 
 ## Tests
@@ -113,7 +125,7 @@ public/
 
 ## Notes on the brief
 
-- **IE10+** is not supported: Vue 3 relies on `Proxy`, which IE cannot provide, and Tailwind v4 targets modern browsers. IE reached end of life in 2022; supporting it would require Vue 2, which is also end of life. Tested in Chrome, Firefox and Edge.
+- **IE10+** is not supported: Vue 3 relies on `Proxy`, which IE cannot provide, and Tailwind v4 targets modern browsers. IE reached end of life in 2022; supporting it would require Vue 2, which is also end of life. Tested in Chrome and Firefox.
 - **JSON shape**: the brief describes races grouped by type, but the provided file has a flat `data.races` array. The code follows the actual data.
 - **Post times** in the data are in the past, so the countdown shows "Started". Use the console hook above to see a live countdown.
 - **Bet links** follow the specified format; the sample race IDs don't exist on the live site, so racebets.com shows its 404 page.
@@ -125,4 +137,7 @@ public/
 - Retry button on the error state
 - Live updates via polling or WebSocket calling `setRaces`
 - Live exchange rate instead of a constant
+- Stop the countdown timer once the race has started
+- Show "2h" instead of "2h 0min" for whole hours
+- Fallback flag for unknown countries (avoids the 404 request)
 - Visual regression tests against the original design
